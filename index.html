@@ -1,0 +1,2803 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>Memahami KB Spiral (IUD): Cara Kerja, Pilihan Jenis, dan Keamanannya</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@300..900&display=swap" rel="stylesheet">
+
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js" defer></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --primary-hover: #0b636f;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Fonts */
+      --font-headline: 'Figtree', sans-serif;
+      --font-body: 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Figtree', sans-serif;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Semantic */
+      --positive: var(--tertiary);
+      --warning: var(--data-3);
+      --focus: var(--primary);
+      --ok-tint: color-mix(in srgb, var(--tertiary) 14%, var(--background));
+      --ok-wash: color-mix(in srgb, var(--tertiary) 8%, var(--background));
+      --warn-tint: color-mix(in srgb, var(--data-3) 14%, var(--background));
+      --warn-wash: color-mix(in srgb, var(--data-3) 8%, var(--background));
+      --alert-tint: color-mix(in srgb, var(--error) 10%, var(--background));
+      --alert-wash: color-mix(in srgb, var(--error) 6%, var(--background));
+      --copper-accent: #b86e00;
+      --copper-tint: color-mix(in srgb, var(--copper-accent) 12%, var(--background));
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.125rem, 1.35rem + 3vw, 3.35rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page container with Vitals 6px top bar */
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1140px;
+      margin: 0 auto;
+      overflow-x: clip;
+    }
+
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      letter-spacing: -0.015em;
+      line-height: 1.08;
+      color: var(--on-surface);
+      max-width: 24ch;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.015em;
+      line-height: 1.12;
+      color: var(--on-surface);
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    .lede {
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: var(--space-md) 0 0;
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: var(--space-sm);
+    }
+
+    .key-num {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      color: var(--on-surface);
+    }
+
+    /* Vitals Status Cards & Chips */
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+
+    .status-card[data-status="ok"] {
+      border-left-color: var(--tertiary);
+    }
+
+    .status-card[data-status="warning"] {
+      border-left-color: var(--data-3);
+    }
+
+    .status-card[data-status="alert"] {
+      border-left-color: var(--error);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--ok-tint);
+      color: var(--secondary);
+      line-height: 1.3;
+    }
+
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .chip[data-status="warning"] {
+      background: var(--warn-tint);
+      color: var(--on-surface);
+    }
+
+    .chip[data-status="alert"] {
+      background: var(--alert-tint);
+      color: var(--error);
+    }
+
+    .callout {
+      background: var(--primary-container);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-primary-container);
+    }
+
+    .callout[data-status="ok"] {
+      background: var(--ok-wash);
+      border-left-color: var(--tertiary);
+      color: var(--on-surface);
+    }
+
+    .callout[data-status="alert"] {
+      background: var(--alert-wash);
+      border-left-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-low);
+    }
+
+    .btn-ghost {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    /* Hero & Overview */
+    .hero {
+      padding-bottom: var(--space-xl);
+      border-bottom: 1px solid var(--outline-variant);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .stat-value {
+      font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      margin-bottom: var(--space-xs);
+    }
+
+    .stat-caption {
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    .stat-caption.is-ok {
+      color: var(--secondary);
+    }
+
+    /* Progress & Session Map */
+    .progress-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .progress-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--outline-variant);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .session-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .session-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--card-border);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .session-pill:hover {
+      background: var(--surface-container);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .session-pill.is-done {
+      background: var(--ok-wash);
+      border-color: var(--tertiary);
+      color: var(--secondary);
+    }
+
+    /* Section Structure */
+    .lesson-section {
+      display: grid;
+      gap: var(--space-xl);
+      padding-top: var(--space-xl);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .section-header {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Sticky Scrollytelling in Sesi 1 */
+    .scrolly {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .scrolly-graphic {
+      position: sticky;
+      top: var(--space-lg);
+      margin: 0;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .anatomy-stage {
+      width: 100%;
+      min-height: 310px;
+      display: grid;
+      place-items: center;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      position: relative;
+    }
+
+    .anatomy-svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      display: block;
+    }
+
+    .svg-layer {
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+
+    .svg-pulse {
+      transition: opacity var(--dur-long) var(--ease-out);
+    }
+
+    .scrolly-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .beat-btn {
+      flex: 1 1 auto;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .beat-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .beat-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .steps {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-sm) 0;
+    }
+
+    .step {
+      min-height: 38vh;
+      display: grid;
+      align-content: center;
+    }
+
+    .step-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      opacity: 0.65;
+      transform: translateY(6px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out),
+                  box-shadow var(--dur-long) var(--ease-out),
+                  border-left-color var(--dur-long) var(--ease-out);
+      cursor: pointer;
+    }
+
+    .step.is-active .step-card {
+      opacity: 1;
+      transform: none;
+      border-left-color: var(--primary);
+      box-shadow: var(--card-lift);
+    }
+
+    /* Sesi 2: Comparison & Chart */
+    .compare-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .tab-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .tab-btn:hover {
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+    }
+
+    .tab-btn.is-active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .compare-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+      transition: box-shadow var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-out);
+    }
+
+    .compare-card.is-highlighted {
+      box-shadow: 0 0 0 2px var(--primary), var(--card-lift);
+      transform: translateY(-2px);
+    }
+
+    .compare-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .compare-list li {
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .compare-list li:first-child {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .compare-list strong {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      background: var(--background);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 580px;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      padding: var(--space-md);
+      text-align: left;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .chart-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 300px;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* Sesi 3: Installation Timeline & Myths */
+    .timeline-shell {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .timeline-steps-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .timeline-step-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .timeline-step-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .timeline-step-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .timeline-step-btn.is-active .step-num {
+      color: var(--on-primary);
+    }
+
+    .step-num {
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+
+    .timeline-detail {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+
+    .myth-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .myth-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: space-between;
+      transition: box-shadow var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-out);
+    }
+
+    .myth-card:hover {
+      box-shadow: var(--card-lift);
+    }
+
+    .myth-card.is-revealed {
+      border-left: var(--status-bar-width) solid var(--tertiary);
+    }
+
+    .myth-answer {
+      display: none;
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      font-size: 0.96rem;
+      color: var(--on-surface-variant);
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+
+    .myth-card.is-revealed .myth-answer {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Sesi 4: Symptoms & Risk Nuances */
+    .triage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .symptom-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--tertiary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      transition: opacity var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-out);
+    }
+
+    .symptom-card[data-kind="danger"] {
+      border-left-color: var(--error);
+    }
+
+    .symptom-card.is-hidden {
+      display: none;
+    }
+
+    .nuance-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Sesi 5: Interactive Eligibility Checker */
+    .checker-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .checker-options {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .check-item:hover {
+      background: var(--surface-container);
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-item.is-checked {
+      box-shadow: 0 0 0 1px var(--primary);
+      background: var(--primary-container);
+    }
+
+    .checker-result {
+      position: sticky;
+      top: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Quiz Block (End of Each Session) */
+    .quiz-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .quiz-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .quiz-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .quiz-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .quiz-card[data-state="correct"] {
+      border-left-color: var(--tertiary);
+    }
+
+    .quiz-card[data-state="wrong"] {
+      border-left-color: var(--error);
+    }
+
+    .quiz-question {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.08rem;
+      line-height: 1.35;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .quiz-option {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.96rem;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container-low);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .quiz-option.is-selected-correct {
+      background: var(--ok-wash);
+      box-shadow: 0 0 0 2px var(--tertiary);
+      color: var(--secondary);
+      font-weight: 700;
+    }
+
+    .quiz-option.is-selected-wrong {
+      background: var(--alert-wash);
+      box-shadow: 0 0 0 2px var(--error);
+      color: var(--error);
+      font-weight: 700;
+    }
+
+    .quiz-option.is-reveal-correct {
+      background: var(--ok-wash);
+      box-shadow: 0 0 0 1px var(--tertiary);
+    }
+
+    .quiz-feedback {
+      display: none;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+
+    .quiz-feedback.is-visible {
+      display: block;
+    }
+
+    .quiz-feedback.is-correct {
+      background: var(--ok-wash);
+      color: var(--on-surface);
+      border: 1px solid var(--tertiary);
+    }
+
+    .quiz-feedback.is-wrong {
+      background: var(--alert-wash);
+      color: var(--on-surface);
+      border: 1px solid var(--error);
+    }
+
+    /* Footer & Summary */
+    .summary-section {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .sources-box {
+      padding-top: var(--space-lg);
+      border-top: 1px solid var(--outline-variant);
+      display: grid;
+      gap: var(--space-sm);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    .sources-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .container-card {
+      container-type: inline-size;
+    }
+
+    @container (min-width: 520px) {
+      .checker-inner-pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-md);
+      }
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Tablet & Mobile breakpoints */
+    @media (max-width: 860px) {
+      .scrolly {
+        grid-template-columns: 1fr;
+      }
+
+      .scrolly-graphic {
+        position: static;
+      }
+
+      .step {
+        min-height: auto;
+      }
+
+      .checker-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .checker-result {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+
+      .quiz-panel,
+      .timeline-shell,
+      .summary-section {
+        padding: var(--space-md);
+      }
+
+      .chart-box {
+        min-height: 260px;
+        padding: var(--space-sm);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="page-grid">
+
+      <!-- HERO -->
+      <header class="hero">
+        <div>
+          <span class="kicker">
+            <i data-lucide="book-open" aria-hidden="true"></i>
+            Modul Pembelajaran Kesehatan Reproduksi
+          </span>
+          <h1 class="title">Memahami KB Spiral (IUD): Cara Kerja, Pilihan Jenis, dan Keamanannya</h1>
+          <p class="lede">
+            Panduan interaktif berbahasa sederhana untuk membantu Anda memahami alat kontrasepsi dalam rahim (AKDR/IUD)—mulai dari cara kerja, perbandingan jenis tembaga dan hormonal, mitos vs fakta, hingga tanda bahaya yang perlu segera diperiksakan ke dokter.
+          </p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="status-card" data-status="ok">
+            <div class="stat-label">Efektivitas Tahun Ke-1</div>
+            <div class="key-num stat-value">&gt; 99%</div>
+            <p class="stat-caption is-ok">Setara sterilisasi, tetapi kesuburan cepat kembali setelah dilepas.</p>
+          </div>
+          <div class="status-card" data-status="info">
+            <div class="stat-label">Masa Perlindungan</div>
+            <div class="key-num stat-value">3–10 Tahun</div>
+            <p class="stat-caption">Hormonal bertahan 3–5 tahun; tembaga melindungi hingga 10–12 tahun.</p>
+          </div>
+          <div class="status-card" data-status="info">
+            <div class="stat-label">Durasi Pemasangan</div>
+            <div class="key-num stat-value">5–15 Menit</div>
+            <p class="stat-caption">Dipasang cepat di klinik atau puskesmas oleh dokter/bidan terlatih.</p>
+          </div>
+          <div class="status-card" data-status="ok">
+            <div class="stat-label">Keamanan Menyusui</div>
+            <div class="key-num stat-value">Aman ASI</div>
+            <p class="stat-caption is-ok">Bebas estrogen; tidak memengaruhi jumlah maupun kualitas ASI.</p>
+          </div>
+        </div>
+
+        <!-- PROGRESS BAR & SESSION NAVIGATION -->
+        <div class="progress-panel" aria-label="Progres pembelajaran">
+          <div class="progress-top">
+            <div>
+              <div class="stat-label">Progres Evaluasi Pemahaman Anda</div>
+              <div class="subhead" id="progressSummaryText">0 dari 15 soal evaluasi terjawab (Skor benar: 0)</div>
+            </div>
+            <span class="chip" id="progressBadge" data-status="info">Baru Mulai</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" id="progressBarWrap">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <nav class="session-nav" aria-label="Daftar sesi pembelajaran">
+            <a class="session-pill" id="nav-sesi-1" href="#sesi-1">Sesi 1: Cara Kerja</a>
+            <a class="session-pill" id="nav-sesi-2" href="#sesi-2">Sesi 2: Tembaga vs Hormonal</a>
+            <a class="session-pill" id="nav-sesi-3" href="#sesi-3">Sesi 3: Pasang &amp; Mitos</a>
+            <a class="session-pill" id="nav-sesi-4" href="#sesi-4">Sesi 4: Efek &amp; Tanda Bahaya</a>
+            <a class="session-pill" id="nav-sesi-5" href="#sesi-5">Sesi 5: Cek Kecocokan</a>
+          </nav>
+        </div>
+      </header>
+
+      <!-- SESI 1 -->
+      <section class="lesson-section" id="sesi-1">
+        <div class="section-header reveal">
+          <span class="kicker">Sesi 1 dari 5 · Pengenalan &amp; Mekanisme</span>
+          <h2 class="section-title">Alat Kecil Berbentuk Huruf T yang Bekerja Langsung di Rahim</h2>
+          <p class="prose">
+            <strong>IUD</strong> (<em>Intrauterine Device</em>) atau di Indonesia populer disebut <strong>KB spiral / AKDR</strong> adalah alat kontrasepsi berbahan plastik lentur yang sangat kecil, berbentuk menyerupai huruf T, dan diletakkan di dalam rongga rahim oleh tenaga kesehatan. Disebut kontrasepsi jangka panjang karena sekali dipasang, Anda tidak perlu minum pil setiap hari atau suntik berulang kali.
+          </p>
+          <p class="prose">
+            Secara umum ada dua golongan besar KB spiral: <strong>IUD berlapis tembaga</strong> (bebas hormon, contohnya <em>Cu T 380A</em> yang tersedia gratis di program pemerintah/BKKBN serta <em>Nova T 380</em>) dan <strong>IUD berisi hormon progestin levonorgestrel</strong> (contohnya <em>Mirena</em> 52 mg, serta varian dosis lebih rendah seperti <em>Kyleena</em> dan <em>Skyla</em>).
+          </p>
+        </div>
+
+        <!-- STICKY SCROLLYTELLING ANATOMY -->
+        <div class="scrolly">
+          <figure class="scrolly-graphic" aria-label="Diagram interaktif cara kerja IUD di dalam rahim">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+              <span class="chip" data-status="info" id="anatomyChip">Tahap 1 dari 4</span>
+              <strong id="anatomyStageLabel" style="font-family:var(--font-headline); font-size:0.95rem; color:var(--on-surface);">Posisi Alat di Rongga Rahim</strong>
+            </div>
+
+            <div class="anatomy-stage">
+              <svg class="anatomy-svg" viewBox="0 0 320 270" role="img" aria-labelledby="svgTitle svgDesc">
+                <title id="svgTitle">Ilustrasi Skematis Rahim dan Posisi IUD</title>
+                <desc id="svgDesc">Diagram interaktif menunjukkan rahim, leher rahim, lilitan tembaga, atau pelepasan hormon lokal.</desc>
+
+                <!-- Background Reference Band -->
+                <rect x="16" y="16" width="288" height="238" rx="14" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"></rect>
+
+                <!-- Uterus Outer Silhouette -->
+                <path d="M90 56 C70 50, 48 64, 42 82 C38 92, 46 100, 56 96 C70 90, 82 96, 94 114 C106 134, 122 172, 134 205 L134 242 L186 242 L186 205 C198 172, 214 134, 226 114 C238 96, 250 90, 264 96 C274 100, 282 92, 278 82 C272 64, 250 50, 230 56 C206 62, 185 48, 160 48 C135 48, 114 62, 90 56 Z"
+                  fill="var(--background)" stroke="var(--outline)" stroke-width="2.5" stroke-linejoin="round"></path>
+
+                <!-- Inner Uterine Cavity -->
+                <path id="svgEndometrium" d="M116 74 C132 68, 188 68, 204 74 C194 110, 178 158, 172 198 L148 198 C142 158, 126 110, 116 74 Z"
+                  fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5" opacity="0.65"></path>
+
+                <!-- Cervical Canal Thickened Mucus Layer (Step 3 Hormonal) -->
+                <g id="layerMucus" class="svg-layer" opacity="0">
+                  <ellipse cx="160" cy="212" rx="18" ry="14" fill="var(--tertiary)" opacity="0.28"></ellipse>
+                  <text x="206" y="216" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="var(--secondary)">Lendir serviks</text>
+                  <text x="206" y="229" font-family="Figtree, sans-serif" font-size="10" fill="var(--on-surface-variant)">menebal</text>
+                </g>
+
+                <!-- Copper Ion Halo (Step 2 Copper) -->
+                <g id="layerCopper" class="svg-layer" opacity="0">
+                  <circle cx="160" cy="116" r="44" fill="var(--copper-tint)" stroke="var(--copper-accent)" stroke-width="1.5" stroke-dasharray="4 4"></circle>
+                  <circle cx="132" cy="96" r="4" fill="var(--copper-accent)"></circle>
+                  <circle cx="188" cy="96" r="4" fill="var(--copper-accent)"></circle>
+                  <circle cx="138" cy="132" r="3.5" fill="var(--copper-accent)"></circle>
+                  <circle cx="182" cy="132" r="3.5" fill="var(--copper-accent)"></circle>
+                  <text x="26" y="138" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="var(--copper-accent)">Ion Tembaga</text>
+                  <text x="26" y="151" font-family="Figtree, sans-serif" font-size="10" fill="var(--on-surface-variant)">melumpuhkan sperma</text>
+                </g>
+
+                <!-- Hormonal Progestin Zone (Step 3 Hormonal) -->
+                <g id="layerHormone" class="svg-layer" opacity="0">
+                  <rect x="148" y="92" width="24" height="58" rx="8" fill="var(--primary)" opacity="0.22"></rect>
+                  <text x="24" y="128" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="var(--on-primary-container)">Dinding rahim</text>
+                  <text x="24" y="141" font-family="Figtree, sans-serif" font-size="10" fill="var(--on-surface-variant)">menjadi tipis</text>
+                </g>
+
+                <!-- The T-shaped IUD Body -->
+                <g id="layerIudBody" class="svg-layer" opacity="1">
+                  <!-- Horizontal T arms -->
+                  <path d="M126 84 Q160 80 194 84" fill="none" stroke="var(--on-surface)" stroke-width="6" stroke-linecap="round"></path>
+                  <!-- Vertical stem -->
+                  <line x1="160" y1="84" x2="160" y2="166" stroke="var(--on-surface)" stroke-width="6" stroke-linecap="round"></line>
+                  <!-- Copper coil / hormone sleeve accent -->
+                  <rect id="iudSleeve" x="155" y="96" width="10" height="46" rx="3" fill="var(--primary)"></rect>
+                  <!-- Soft strings extending through cervix -->
+                  <path d="M158 166 Q155 204 157 240" fill="none" stroke="var(--primary)" stroke-width="1.8" stroke-dasharray="3 2"></path>
+                  <path d="M162 166 Q165 204 163 240" fill="none" stroke="var(--primary)" stroke-width="1.8" stroke-dasharray="3 2"></path>
+                </g>
+
+                <!-- Step 4: Fertility Return Visual -->
+                <g id="layerFertility" class="svg-layer" opacity="0">
+                  <circle cx="160" cy="116" r="34" fill="var(--ok-tint)" stroke="var(--tertiary)" stroke-width="2"></circle>
+                  <path d="M145 116 L156 127 L177 104" fill="none" stroke="var(--tertiary)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <text x="160" y="176" text-anchor="middle" font-family="Figtree, sans-serif" font-size="12" font-weight="700" fill="var(--secondary)">Kesuburan Kembali Normal</text>
+                </g>
+
+                <!-- Labels -->
+                <text x="160" y="34" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface-variant)">RONGGA RAHIM</text>
+                <text x="160" y="261" text-anchor="middle" font-family="Figtree, sans-serif" font-size="10" font-weight="600" fill="var(--on-surface-variant)">BENANG HALUS DI LEHER RAHIM</text>
+              </svg>
+            </div>
+
+            <p id="anatomyCaption" style="margin:0; font-size:0.95rem; color:var(--on-surface-variant);">
+              Alat lentur berbentuk T duduk nyaman di rongga rahim. Dua utas benang lembut menjulur tipis di mulut rahim untuk memastikan posisi aman dan memudahkan pelepasan.
+            </p>
+
+            <div class="scrolly-controls" role="group" aria-label="Pilih tahap diagram">
+              <button type="button" class="beat-btn is-active" onclick="activateAnatomyBeat(0)">1. Posisi</button>
+              <button type="button" class="beat-btn" onclick="activateAnatomyBeat(1)">2. Tembaga</button>
+              <button type="button" class="beat-btn" onclick="activateAnatomyBeat(2)">3. Hormonal</button>
+              <button type="button" class="beat-btn" onclick="activateAnatomyBeat(3)">4. Dilepas</button>
+            </div>
+          </figure>
+
+          <div class="steps" id="anatomySteps">
+            <div class="step is-active" data-step="0" onclick="activateAnatomyBeat(0)">
+              <div class="step-card">
+                <div class="stat-label">Langkah 1 · Posisi Alat</div>
+                <h3 class="subhead">Dipasang di Rongga Rahim, Bukan di Jalan Lahir</h3>
+                <p>
+                  KB spiral dimasukkan melewati mulut rahim hingga lengan huruf T-nya membuka lembut di bagian atas rongga rahim. Karena posisinya di dalam rahim dan ukurannya sangat tipis, pengguna tidak akan merasa "sedang memakai benda asing" saat beraktivitas sehari-hari.
+                </p>
+              </div>
+            </div>
+
+            <div class="step" data-step="1" onclick="activateAnatomyBeat(1)">
+              <div class="step-card">
+                <div class="stat-label">Langkah 2 · Cara Kerja IUD Tembaga</div>
+                <h3 class="subhead">Ion Tembaga Melumpuhkan Sperma Sebelum Pembuahan</h3>
+                <p>
+                  IUD tembaga bekerja tanpa hormon. Alat ini melepaskan ion tembaga dalam jumlah sangat kecil di rahim yang menciptakan reaksi peradangan steril—aman bagi tubuh wanita, tetapi bersifat racun alami bagi sperma. Pergerakan sperma terhenti sehingga tidak bisa bertemu sel telur. WHO menegaskan mekanisme utamanya mencegah pembuahan, bukan menggugurkan janin.
+                </p>
+              </div>
+            </div>
+
+            <div class="step" data-step="2" onclick="activateAnatomyBeat(2)">
+              <div class="step-card">
+                <div class="stat-label">Langkah 3 · Cara Kerja IUD Hormonal</div>
+                <h3 class="subhead">Hormon Lokal Mengentalkan Lendir &amp; Menipiskan Dinding Rahim</h3>
+                <p>
+                  IUD hormonal melepaskan progestin (<em>levonorgestrel</em>) langsung di rahim. Hormon ini membuat lendir di leher rahim menjadi kental (efek penuh tercapai dalam 3–5 hari setelah pemasangan) sehingga sperma sulit masuk, sekaligus menipiskan lapisan dinding rahim. Karena bekerja lokal, sebagian besar wanita (58%–63%) tetap berovulasi normal.
+                </p>
+              </div>
+            </div>
+
+            <div class="step" data-step="3" onclick="activateAnatomyBeat(3)">
+              <div class="step-card">
+                <div class="stat-label">Langkah 4 · Reversibel</div>
+                <h3 class="subhead">Kesuburan Pulih Segera Begitu Alat Dilepas</h3>
+                <p>
+                  Ingin merencanakan kehamilan lagi sebelum masa pakai habis? Dokter atau bidan dapat melepas KB spiral kapan saja. Setelah dilepas, tidak ada efek jangka panjang pada kesuburan—peluang hamil dalam 1 tahun setelah pencabutan pada wanita usia di bawah 30 tahun setara dengan wanita yang tidak pernah memakai KB.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EVALUASI SESI 1 -->
+        <div class="quiz-panel" id="quiz-sesi-1">
+          <div class="quiz-header">
+            <div>
+              <span class="kicker" style="margin-bottom:0;">Evaluasi Pemahaman · Sesi 1</span>
+              <h3 class="subhead">Uji Pemahaman: Cara Kerja KB Spiral</h3>
+            </div>
+            <span class="chip" id="quiz-score-sesi-1" data-status="info">0 / 3 Terjawab</span>
+          </div>
+          <div class="quiz-list" id="quiz-list-1"></div>
+        </div>
+      </section>
+
+      <!-- SESI 2 -->
+      <section class="lesson-section" id="sesi-2">
+        <div class="section-header reveal">
+          <span class="kicker">Sesi 2 dari 5 · Membandingkan Dua Pilihan</span>
+          <h2 class="section-title">IUD Tembaga vs IUD Hormonal: Mana yang Paling Sesuai Kebutuhan Anda?</h2>
+          <p class="prose">
+            Meskipun sama-sama memiliki tingkat keberhasilan di atas 99%, kedua jenis KB spiral memberikan efek yang bertolak belakang terhadap pola haid dan memiliki pertimbangan biaya yang berbeda di Indonesia.
+          </p>
+        </div>
+
+        <div class="compare-controls" role="group" aria-label="Sorot jenis IUD">
+          <button type="button" class="tab-btn is-active" id="cmpBtnAll" onclick="highlightCompare('all')">Lihat Berdampingan</button>
+          <button type="button" class="tab-btn" id="cmpBtnCopper" onclick="highlightCompare('copper')">Fokus IUD Tembaga</button>
+          <button type="button" class="tab-btn" id="cmpBtnHormone" onclick="highlightCompare('hormone')">Fokus IUD Hormonal</button>
+        </div>
+
+        <div class="compare-grid">
+          <article class="compare-card" id="cardCopper" style="border-top: 4px solid var(--copper-accent);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+              <h3 class="subhead">IUD Tembaga (Non-Hormonal)</h3>
+              <span class="chip" data-status="warning">Bebas Hormon</span>
+            </div>
+            <p style="margin:0; color:var(--on-surface-variant); font-size:0.95rem;">
+              Contoh di Indonesia: <strong>Cu T 380A</strong> (program pemerintah) dan <strong>Nova T 380</strong> (layanan mandiri).
+            </p>
+            <ul class="compare-list">
+              <li>
+                <strong>Masa Pakai</strong>
+                <span>Resmi 10 tahun (Nova T umumnya 5 tahun); studi klinis mendukung efektivitas hingga 12–13 tahun.</span>
+              </li>
+              <li>
+                <strong>Efek ke Siklus Haid</strong>
+                <span>Haid cenderung lebih lama, lebih deras (+42% volume rata-rata di awal), dan kram—terutama di 3–6 bulan pertama.</span>
+              </li>
+              <li>
+                <strong>Keunggulan Khusus</strong>
+                <span>Dapat digunakan sebagai <strong>KB darurat</strong> paling efektif (mencegah 99% kehamilan jika dipasang dalam 5 hari setelah hubungan tanpa pelindung).</span>
+              </li>
+              <li>
+                <strong>Biaya &amp; Akses</strong>
+                <span>Tersedia gratis/bersubsidi lewat program KB pemerintah di puskesmas atau faskes mitra.</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="compare-card" id="cardHormone" style="border-top: 4px solid var(--primary);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+              <h3 class="subhead">IUD Hormonal (Progestin LNG)</h3>
+              <span class="chip" data-status="info">Efek Terapi Haid</span>
+            </div>
+            <p style="margin:0; color:var(--on-surface-variant); font-size:0.95rem;">
+              Contoh di Indonesia: <strong>Mirena</strong> (52 mg levonorgestrel), serta varian dosis lebih rendah seperti <em>Kyleena</em> dan <em>Skyla</em>.
+            </p>
+            <ul class="compare-list">
+              <li>
+                <strong>Masa Pakai</strong>
+                <span>5 tahun untuk dosis 52 mg (3–5 tahun untuk varian dosis rendah); uji klinis mendukung hingga 7 tahun.</span>
+              </li>
+              <li>
+                <strong>Efek ke Siklus Haid</strong>
+                <span>Bercak tidak teratur pada 3–6 bulan pertama, lalu darah haid berkurang drastis (74%–97%) hingga sebagian wanita (~20%) tidak haid sama sekali.</span>
+              </li>
+              <li>
+                <strong>Keunggulan Khusus</strong>
+                <span>Terapi medis untuk mengatasi haid sangat deras (<em>menoragia</em>), mencegah anemia, serta meredakan nyeri akibat <em>endometriosis</em> dan <em>adenomiosis</em>.</span>
+              </li>
+              <li>
+                <strong>Biaya &amp; Akses</strong>
+                <span>Biaya awal sekitar 10 kali lebih mahal dari IUD tembaga (layanan mandiri), namun hemat jika dibagi pemakaian 5 tahun.</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- TABLE RINGKAS -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Aspek Perbandingan</th>
+                <th>IUD Tembaga (Cu-IUD)</th>
+                <th>IUD Hormonal (AKDR-LNG 52 mg)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Kegagalan Tahun Ke-1</strong></td>
+                <td>0,52 – 0,8 kehamilan per 100 wanita</td>
+                <td>0,06 – 0,2 kehamilan per 100 wanita</td>
+              </tr>
+              <tr>
+                <td><strong>Kepatuhan Pemakaian 1 Tahun</strong></td>
+                <td>84% pengguna melanjutkan (kepuasan 80%)</td>
+                <td>87,5% pengguna melanjutkan (kepuasan 85,7%)</td>
+              </tr>
+              <tr>
+                <td><strong>Pengaruh Obat Tertentu</strong></td>
+                <td>Tidak terganggu obat TB atau antiepilepsi</td>
+                <td>Efektivitas tetap terjaga (bekerja lokal di rahim)</td>
+              </tr>
+              <tr>
+                <td><strong>Keluhan Hormonal Ringan</strong></td>
+                <td>Tidak ada</td>
+                <td>Kadang muncul jerawat, nyeri payudara, perubahan mood, atau kista fungsional sementara</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- CHART.JS DATA VISUAL -->
+        <div class="chart-panel">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md);">
+            <div>
+              <h3 class="subhead" id="chartHeading">Tingkat Kelanjutan Pemakaian Setelah 1 Tahun (Studi Contraceptive CHOICE)</h3>
+              <p style="margin:var(--space-xs) 0 0; font-size:0.92rem; color:var(--on-surface-variant);" id="chartSubhead">
+                Karena tidak perlu ingat minum obat atau jadwal suntik, pengguna IUD jauh lebih bertahan memakainya dibanding metode jangka pendek.
+              </p>
+            </div>
+            <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" id="chartModeBtn1" onclick="switchChartMode('continuation')">Kepatuhan 1 Tahun</button>
+              <button type="button" class="btn btn-secondary" id="chartModeBtn2" onclick="switchChartMode('bleeding')">Perubahan Darah Haid</button>
+            </div>
+          </div>
+
+          <div class="chart-box">
+            <canvas id="iudComparisonChart" aria-label="Grafik perbandingan KB IUD" role="img"></canvas>
+          </div>
+          <p style="margin:0; font-size:0.85rem; color:var(--on-surface-variant);" id="chartFootnote">
+            Sumber data: Studi Contraceptive CHOICE (&gt;9.000 wanita) &amp; studi klinis perbandingan kehilangan darah menstruasi (Shaw dkk., Andrade dkk., serta tinjauan klinis AKDR-LNG).
+          </p>
+        </div>
+
+        <!-- EVALUASI SESI 2 -->
+        <div class="quiz-panel" id="quiz-sesi-2">
+          <div class="quiz-header">
+            <div>
+              <span class="kicker" style="margin-bottom:0;">Evaluasi Pemahaman · Sesi 2</span>
+              <h3 class="subhead">Uji Pemahaman: Tembaga vs Hormonal</h3>
+            </div>
+            <span class="chip" id="quiz-score-sesi-2" data-status="info">0 / 3 Terjawab</span>
+          </div>
+          <div class="quiz-list" id="quiz-list-2"></div>
+        </div>
+      </section>
+
+      <!-- SESI 3 -->
+      <section class="lesson-section" id="sesi-3">
+        <div class="section-header reveal">
+          <span class="kicker">Sesi 3 dari 5 · Prosedur Nyata &amp; Fakta Ilmiah</span>
+          <h2 class="section-title">Bagaimana Proses Pemasangannya, dan Mitos Apa yang Perlu Diluruskan?</h2>
+          <p class="prose">
+            Rasa takut sebelum memasang IUD sering muncul karena bayangan prosedur yang menyakitkan atau mitos yang beredar. Mari lihat alur pemasangannya langkah demi langkah, lalu uji mana yang sekadar mitos dan mana yang fakta medis.
+          </p>
+        </div>
+
+        <!-- TIMELINE PEMASANGAN -->
+        <div class="timeline-shell">
+          <div>
+            <span class="kicker" style="margin-bottom:var(--space-xs);">Alur Prosedur di Klinik / Puskesmas</span>
+            <h3 class="subhead">Klik Setiap Tahap untuk Mengetahui Apa yang Terjadi</h3>
+          </div>
+
+          <div class="timeline-steps-bar" role="group" aria-label="Tahap pemasangan IUD">
+            <button type="button" class="timeline-step-btn is-active" onclick="selectTimelineStep(0)">
+              <span class="step-num">Tahap 1</span>
+              <span>Kapan &amp; Persiapan</span>
+            </button>
+            <button type="button" class="timeline-step-btn" onclick="selectTimelineStep(1)">
+              <span class="step-num">Tahap 2</span>
+              <span>Proses Pasang (&lt;15 mnt)</span>
+            </button>
+            <button type="button" class="timeline-step-btn" onclick="selectTimelineStep(2)">
+              <span class="step-num">Tahap 3</span>
+              <span>Cek Posisi &amp; Kontrol</span>
+            </button>
+            <button type="button" class="timeline-step-btn" onclick="selectTimelineStep(3)">
+              <span class="step-num">Tahap 4</span>
+              <span>Adaptasi 3–6 Bulan</span>
+            </button>
+          </div>
+
+          <div class="timeline-detail" id="timelineDetailBox"></div>
+        </div>
+
+        <!-- MITOS VS FAKTA -->
+        <div style="display:grid; gap:var(--space-md);">
+          <div>
+            <h3 class="subhead">Bedah Mitos vs Fakta Seputar KB Spiral</h3>
+            <p style="margin:var(--space-xs) 0 0; color:var(--on-surface-variant);">
+              Klik tombol pada setiap kartu untuk membuka jawaban berbasis bukti medisnya.
+            </p>
+          </div>
+          <div class="myth-grid" id="mythGrid"></div>
+        </div>
+
+        <!-- EVALUASI SESI 3 -->
+        <div class="quiz-panel" id="quiz-sesi-3">
+          <div class="quiz-header">
+            <div>
+              <span class="kicker" style="margin-bottom:0;">Evaluasi Pemahaman · Sesi 3</span>
+              <h3 class="subhead">Uji Pemahaman: Pemasangan &amp; Mitos IUD</h3>
+            </div>
+            <span class="chip" id="quiz-score-sesi-3" data-status="info">0 / 3 Terjawab</span>
+          </div>
+          <div class="quiz-list" id="quiz-list-3"></div>
+        </div>
+      </section>
+
+      <!-- SESI 4 -->
+      <section class="lesson-section" id="sesi-4">
+        <div class="section-header reveal">
+          <span class="kicker">Sesi 4 dari 5 · Kewaspadaan &amp; Keamanan Jangka Panjang</span>
+          <h2 class="section-title">Membedakan Efek Samping Wajar dan 7 Tanda Bahaya Infeksi</h2>
+          <p class="prose">
+            Sebagian besar keluhan ringan setelah pasang IUD akan mereda sendiri. Namun, Anda wajib mengenali <strong>7 ciri infeksi</strong> dan tanda bahaya agar bisa segera membedakan mana fase adaptasi normal dan mana kondisi yang membutuhkan pertolongan dokter.
+          </p>
+        </div>
+
+        <!-- INTERACTIVE SYMPTOM TRIAGE -->
+        <div style="display:grid; gap:var(--space-md);">
+          <div class="compare-controls" role="group" aria-label="Filter gejala pasca pemasangan">
+            <button type="button" class="tab-btn is-active" id="triageBtnAll" onclick="filterTriage('all')">Semua Kondisi (10)</button>
+            <button type="button" class="tab-btn" id="triageBtnNormal" onclick="filterTriage('normal')">Adaptasi Wajar (3)</button>
+            <button type="button" class="tab-btn" id="triageBtnDanger" onclick="filterTriage('danger')">7 Ciri Infeksi / Waspada</button>
+          </div>
+
+          <div class="triage-grid" id="triageGrid"></div>
+        </div>
+
+        <!-- NUANSA RISIKO MEDIS -->
+        <div style="display:grid; gap:var(--space-md);">
+          <h3 class="subhead">Fakta Seimbang tentang Risiko Komplikasi yang Jarang Terjadi</h3>
+          <div class="nuance-grid">
+            <div class="status-card" data-status="info">
+              <div class="stat-label">Infeksi Radang Panggul (PRP)</div>
+              <p style="margin:0; font-size:0.95rem;">
+                Kenaikan risiko infeksi panggul hanya bersifat <strong>sementara dalam 20 hari pertama</strong> setelah pemasangan (terkait masuknya bakteri dari serviks saat prosedur). Setelah lewat 20 hari, risikonya kembali rendah dan setara wanita yang tidak memakai IUD.
+              </p>
+            </div>
+            <div class="status-card" data-status="warning">
+              <div class="stat-label">Ekspulsi (Alat Bergeser/Keluar)</div>
+              <p style="margin:0; font-size:0.95rem;">
+                Terjadi pada sekitar <strong>1,6%–4,9%</strong> pemasangan normal, dan lebih tinggi jika dipasang segera setelah melahirkan (10 menit–72 jam: 25,1%). Jika benang tidak teraba atau terasa plastik di mulut rahim, segera periksa USG.
+              </p>
+            </div>
+            <div class="status-card" data-status="warning">
+              <div class="stat-label">Perforasi (Menembus Dinding Rahim)</div>
+              <p style="margin:0; font-size:0.95rem;">
+                Sangat jarang: <strong>0,3–2,6 per 1.000 pemasangan</strong>. Risikonya relatif lebih tinggi bila dipasang saat sedang menyusui atau dalam ≤6 minggu pertama setelah melahirkan ketika dinding rahim masih lunak.
+              </p>
+            </div>
+            <div class="status-card" data-status="ok">
+              <div class="stat-label">Kehamilan Ektopik (Luar Kandungan)</div>
+              <p style="margin:0; font-size:0.95rem;">
+                Karena IUD sangat efektif mencegah kehamilan, risiko absolut hamil di luar kandungan justru <strong>turun drastis</strong> (0–0,5 per 1.000 wanita-tahun dibanding 3,25–5,25 tanpa KB). Namun jika terjadi kegagalan KB, proporsi hamil di luar rahim lebih tinggi—segera USG bila telat haid disertai nyeri hebat.
+              </p>
+            </div>
+          </div>
+
+          <div class="callout" data-status="info">
+            <strong>Kaitan KB Spiral dengan Risiko Kanker:</strong> Kedua jenis IUD dikaitkan dengan <strong>penurunan risiko kanker endometrium (dinding rahim) dan kanker ovarium</strong>. Khusus untuk IUD hormonal (progestin), dua studi besar di Skandinavia tahun 2024 mencatat asosiasi kenaikan relatif risiko kanker payudara yang secara absolut sangat kecil (sekitar 14 kasus tambahan per 10.000 wanita atau &lt;1%). Oleh karena itu, IUD hormonal tetap dihindari pada penyintas kanker payudara, sementara IUD tembaga tetap aman karena bebas hormon.
+          </div>
+        </div>
+
+        <!-- EVALUASI SESI 4 -->
+        <div class="quiz-panel" id="quiz-sesi-4">
+          <div class="quiz-header">
+            <div>
+              <span class="kicker" style="margin-bottom:0;">Evaluasi Pemahaman · Sesi 4</span>
+              <h3 class="subhead">Uji Pemahaman: Efek Samping &amp; Tanda Bahaya</h3>
+            </div>
+            <span class="chip" id="quiz-score-sesi-4" data-status="info">0 / 3 Terjawab</span>
+          </div>
+          <div class="quiz-list" id="quiz-list-4"></div>
+        </div>
+      </section>
+
+      <!-- SESI 5 -->
+      <section class="lesson-section" id="sesi-5">
+        <div class="section-header reveal">
+          <span class="kicker">Sesi 5 dari 5 · Kelayakan Medis (WHO, CDC &amp; Kemenkes RI)</span>
+          <h2 class="section-title">Siapa yang Cocok Memakai KB Spiral, dan Siapa yang Harus Menunda?</h2>
+          <p class="prose">
+            Hampir semua wanita usia subur—termasuk ibu menyusui, wanita usia &gt;40 tahun, maupun wanita yang belum pernah melahirkan—dapat menggunakan KB spiral dengan aman. Gunakan simulasi edukatif di bawah ini untuk melihat gambaran kecocokan awal sebagai bahan diskusi dengan dokter atau bidan.
+          </p>
+        </div>
+
+        <!-- INTERACTIVE ELIGIBILITY SIMULATOR -->
+        <div class="checker-layout">
+          <div class="checker-options">
+            <div style="margin-bottom:var(--space-xs);">
+              <strong style="font-family:var(--font-headline); font-size:1.05rem;">Pilih kondisi yang sesuai dengan diri Anda saat ini:</strong>
+              <p style="margin:var(--space-xs) 0 0; font-size:0.9rem; color:var(--on-surface-variant);">
+                Anda boleh mencentang lebih dari satu kondisi. Hasil muncul otomatis di sebelah kanan (atau di bawah pada layar HP).
+              </p>
+            </div>
+            <div id="checkerList" style="display:grid; gap:var(--space-sm);"></div>
+            <button type="button" class="btn btn-ghost" onclick="clearCheckerSelection()" style="justify-self:start; margin-top:var(--space-xs);">
+              Kosongkan Pilihan Kondisi
+            </button>
+          </div>
+
+          <div class="checker-result container-card">
+            <div class="status-card" id="checkerStatusCard" data-status="ok">
+              <div class="stat-label" id="checkerCategoryLabel">Hasil Simulasi Awal</div>
+              <h3 class="subhead" id="checkerHeadline" style="margin-bottom:var(--space-sm);">Kandidat Umum yang Aman</h3>
+              <p id="checkerBody" style="margin:0 0 var(--space-md); font-size:0.96rem;">
+                Jika tidak ada kondisi khusus di daftar sebelah kiri, umumnya Anda aman memilih baik IUD tembaga maupun IUD hormonal. Lakukan pemeriksaan singkat oleh dokter atau bidan sebelum pemasangan.
+              </p>
+              <div id="checkerChips" style="display:flex; flex-wrap:wrap; gap:var(--space-xs);"></div>
+            </div>
+
+            <div class="callout" data-status="info" style="font-size:0.92rem;">
+              <strong>Catatan Medis:</strong> Alat bantu ini bersifat edukatif berdasarkan kriteria kelayakan WHO/CDC/Kemenkes RI dan tidak menggantikan pemeriksaan fisik serta USG oleh dokter spesialis kandungan atau bidan terlatih.
+            </div>
+          </div>
+        </div>
+
+        <!-- EVALUASI SESI 5 -->
+        <div class="quiz-panel" id="quiz-sesi-5">
+          <div class="quiz-header">
+            <div>
+              <span class="kicker" style="margin-bottom:0;">Evaluasi Pemahaman · Sesi 5</span>
+              <h3 class="subhead">Uji Pemahaman: Kelayakan Medis KB Spiral</h3>
+            </div>
+            <span class="chip" id="quiz-score-sesi-5" data-status="info">0 / 3 Terjawab</span>
+          </div>
+          <div class="quiz-list" id="quiz-list-5"></div>
+        </div>
+      </section>
+
+      <!-- RINGKASAN AKHIR & SUMBER -->
+      <section class="summary-section" aria-label="Ringkasan hasil belajar dan daftar sumber">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md);">
+          <div>
+            <span class="kicker" style="margin-bottom:var(--space-xs);">Rekap Evaluasi Keseluruhan</span>
+            <h2 class="subhead" id="finalSummaryHeadline">Selesaikan seluruh 15 soal evaluasi di 5 sesi di atas</h2>
+            <p id="finalSummarySub" style="margin:var(--space-xs) 0 0; color:var(--on-surface-variant);">
+              Progres Anda tersimpan otomatis di sesi notebook ini.
+            </p>
+          </div>
+          <button type="button" class="btn btn-secondary" id="resetProgressBtn" onclick="handleResetProgress(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            Ulangi Semua Evaluasi
+          </button>
+        </div>
+
+        <div class="stats-grid" id="sessionScoreBreakdown"></div>
+
+        <div class="sources-box">
+          <strong>Sumber Materi Pembelajaran:</strong>
+          <ul class="sources-list">
+            <li>Alodokter — <em>7 Ciri-Ciri Infeksi karena IUD yang Perlu Diketahui</em> (ditinjau dr. Kevin Adrian) dan <em>KB Spiral, Pahami Keunggulan dan Kekurangannya</em> (ditinjau dr. Robby Firmansyah Murzen).</li>
+            <li>Hello Sehat — <em>IUD Alias KB Spiral, Apa Kelebihan dan Kekurangannya?</em> (ditulis Andisa Shabrina, ditinjau dr. Damar Upahita).</li>
+            <li>HaiBunda — <em>KB IUD Bisa Bikin Siklus Haid Lebih Lama? Simak Penjelasannya</em> (Annisa Aulia Rahim; merujuk CDC, ACOG, Shaw dkk., Larsson dkk., dan Andrade dkk.).</li>
+            <li>detikHealth — <em>KB Spiral Berlapis Tembaga dan Hormonal, Mana yang Lebih Dianjurkan?</em> (wawancara dr. Hari Nugroho, SpOG).</li>
+            <li>Halodoc &amp; DP3APPKB Kab. Bantul — <em>Mitos atau Fakta, Kontrasepsi IUD Buat BB Naik?</em> (ditinjau dr. Verury Verona Handayani) dan <em>Sebelum Pasang, Kenali Dulu Plus Minus KB IUD</em>.</li>
+            <li>Empower / WeCare.id — <em>Fakta dan Mitos seputar Alat Kontrasepsi IUD</em> (Rafika Dwi Aryani).</li>
+            <li>Kumparan / Babyologist — <em>Ceritaku Saat Menggunakan KB Spiral (IUD)</em> (pengalaman pengguna oleh Andreana Friska).</li>
+            <li>Tinjauan Klinis <em>KB Spiral: Pro dan Kontra untuk Kesehatan Wanita</em> (merujuk Pedoman Kemenkes RI/BKKBN, WHO MEC, US MEC 2024, UKMEC 2025, studi Contraceptive CHOICE, APEX-IUD, serta studi kohort Yi dkk. &amp; Mørch dkk. 2024).</li>
+          </ul>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // DATA DEFINITIONS (All strings in backticks for defensive escaping)
+    // =========================================================================
+
+    const ANATOMY_BEATS = [
+      {
+        chip: `Tahap 1 dari 4`,
+        label: `Posisi Alat di Rongga Rahim`,
+        caption: `Alat lentur berbentuk T duduk nyaman di rongga rahim. Dua utas benang lembut menjulur tipis di mulut rahim untuk memastikan posisi aman dan memudahkan pelepasan.`
+      },
+      {
+        chip: `Tahap 2 dari 4`,
+        label: `Mekanisme IUD Tembaga (Non-Hormonal)`,
+        caption: `Ion tembaga dilepaskan perlahan di rongga rahim dan melumpuhkan pergerakan sperma sebelum membuahi sel telur. Tidak mengandung hormon apa pun.`
+      },
+      {
+        chip: `Tahap 3 dari 4`,
+        label: `Mekanisme IUD Hormonal (Progestin Lokal)`,
+        caption: `Hormon progestin mengentalkan lendir leher rahim sehingga sperma sulit masuk, sekaligus menipiskan lapisan dinding rahim sehingga darah haid ikut berkurang.`
+      },
+      {
+        chip: `Tahap 4 dari 4`,
+        label: `Reversibel: Kesuburan Kembali Cepat`,
+        caption: `Begitu IUD dilepas oleh dokter atau bidan, perlindungan kontrasepsi langsung berhenti dan kesuburan kembali normal.`
+      }
+    ];
+
+    const TIMELINE_STEPS = [
+      {
+        title: `1. Waktu Terbaik Pemasangan & Pemeriksaan Awal`,
+        body: `Dokter biasanya menyarankan pemasangan saat rahim tidak sedang hamil—misalnya hari-hari akhir menstruasi, segera dalam 48 jam setelah melahirkan, atau setelah minimal 4 minggu masa nifas selesai (rentang >48 jam hingga <4 minggu ditunda karena risiko alat keluar lebih tinggi). Sebelum dipasang, biasanya dilakukan USG perut dan pemeriksaan singkat untuk memastikan tidak hamil dan tidak ada infeksi panggul aktif.`
+      },
+      {
+        title: `2. Proses Pemasangan Berlangsung 5–15 Menit`,
+        body: `Anda berbaring di kursi pemeriksaan seperti saat USG transvaginal. Tenaga kesehatan membersihkan area intim secara steril ("teknik tanpa sentuhan"), memasang spekulum ("cocor bebek") untuk membuka jalan lahir, lalu memasukkan IUD lewat selang aplikator kecil. Anda cukup menarik dan mengembuskan napas perlahan; kebanyakan wanita hanya merasakan kram atau ngilu singkat selama beberapa detik.`
+      },
+      {
+        title: `3. Memastikan Posisi & Kontrol Pascapemasangan`,
+        body: `Setelah alat terpasang, dokter dapat melakukan USG untuk memastikan posisi lengan T sudah tepat di rongga rahim, dan memotong benang secukupnya agar tidak mengganggu. Anda disarankan kontrol (misalnya sekitar 1 minggu–1 bulan setelah pemasangan atau kapan pun bila muncul keluhan atau benang tidak teraba).`
+      },
+      {
+        title: `4. Fase Adaptasi Tubuh (3–6 Bulan Pertama)`,
+        body: `Pada 3–6 bulan awal, tubuh sedang menyesuaikan diri. Munculnya flek/bercak darah, kram ringan sesekali (terutama saat lelah), atau haid lebih deras pada IUD tembaga tergolong wajar. Keluhan adaptasi ini umumnya berangsur mereda setelah lewat masa penyesuaian.`
+      }
+    ];
+
+    const MYTHS_DATA = [
+      {
+        id: `m1`,
+        claim: `“Memakai KB spiral bikin berat badan naik drastis dan badan menjadi gemuk.”`,
+        verdict: `MITOS`,
+        explanation: `IUD tembaga sama sekali bebas hormon sehingga tidak menyebabkan kenaikan berat badan. Pada IUD hormonal pun, produsen Mirena mencatat kurang dari 5% pengguna yang melaporkan kenaikan berat badan, dan studi ilmiah tidak menemukan kaitan langsung—pertambahan berat badan umumnya dipengaruhi usia dan gaya hidup.`
+      },
+      {
+        id: `m2`,
+        claim: `“Wanita yang belum pernah melahirkan atau remaja tidak boleh memakai IUD.”`,
+        verdict: `MITOS`,
+        explanation: `Tidak ada syarat harus pernah melahirkan terlebih dahulu. Pedoman WHO dan US MEC menggolongkan IUD aman untuk wanita yang belum punya anak maupun remaja (Kategori 2), meski kram setelah pemasangan bisa terasa sedikit lebih kuat.`
+      },
+      {
+        id: `m3`,
+        claim: `“Benang IUD bisa melukai pasangan atau mengganggu kenikmatan berhubungan intim.”`,
+        verdict: `MITOS`,
+        explanation: `Alat IUD berada di dalam rahim yang tertutup, sedangkan benangnya sangat tipis dan lembut. Jika pasangan sesekali merasakan ujung benang, dokter atau bidan dapat merapikan panjangnya agar kembali nyaman.`
+      },
+      {
+        id: `m4`,
+        claim: `“Sekali memakai KB spiral, rahim jadi kering dan sulit hamil lagi setelah dilepas.”`,
+        verdict: `MITOS`,
+        explanation: `Setelah dilepas, kesuburan kembali dengan cepat. Studi kasus-kontrol memastikan riwayat pemakaian IUD tidak menyebabkan gangguan kesuburan saluran tuba.`
+      },
+      {
+        id: `m5`,
+        claim: `“Karena sudah pakai IUD, tidak perlu lagi khawatir tertular penyakit menular seksual.”`,
+        verdict: `MITOS`,
+        explanation: `IUD hanya mencegah kehamilan dengan sangat efektif, tetapi tidak melindungi dari infeksi menular seksual (IMS). Jika berisiko tertular IMS, tetap gunakan kondom saat berhubungan.`
+      },
+      {
+        id: `m6`,
+        claim: `“Pemasangan IUD adalah prosedur operasi besar yang sangat menyakitkan.”`,
+        verdict: `MITOS`,
+        explanation: `Pemasangan tidak memerlukan operasi dan hanya memakan waktu sekitar 5–15 menit di ruang praktik dokter atau bidan. Rasa yang muncul umumnya hanya kram ringan sementara.`
+      }
+    ];
+
+    const TRIAGE_ITEMS = [
+      {
+        kind: `normal`,
+        badge: `Adaptasi Wajar`,
+        title: `Kram perut ringan beberapa hari pertama`,
+        detail: `Wajar terjadi setelah pemasangan atau saat kelelahan dan berangsur membaik dalam beberapa hari hingga minggu.`
+      },
+      {
+        kind: `normal`,
+        badge: `Adaptasi Wajar`,
+        title: `Bercak darah (flek) di 3–6 bulan awal`,
+        detail: `Pada IUD hormonal, flek tidak teratur sering terjadi di 3–6 bulan awal sebelum haid menjadi jauh lebih ringan.`
+      },
+      {
+        kind: `normal`,
+        badge: `Adaptasi Wajar`,
+        title: `Haid lebih banyak/lama (khusus IUD tembaga)`,
+        detail: `Peningkatan darah haid umum pada 3–6 bulan pertama pengguna IUD tembaga dan biasanya berkurang seiring waktu (waspadai jika sangat deras hingga lemas/anemia).`
+      },
+      {
+        kind: `danger`,
+        badge: `Ciri Infeksi #1`,
+        title: `Nyeri perut bawah terus-menerus dan menusuk`,
+        detail: `Berbeda dari kram biasa: nyeri terasa berat, tajam, tidak membaik setelah beberapa hari, bahkan makin parah dan mengganggu aktivitas.`
+      },
+      {
+        kind: `danger`,
+        badge: `Ciri Infeksi #2`,
+        title: `Demam tinggi lebih dari 38°C`,
+        detail: `Suhu tubuh melebihi 38°C setelah pasang IUD menandakan tubuh sedang melawan infeksi, terlebih bila disertai nyeri perut atau keputihan tidak normal.`
+      },
+      {
+        kind: `danger`,
+        badge: `Ciri Infeksi #3`,
+        title: `Keputihan berbau busuk/amis, kuning, atau kehijauan`,
+        detail: `Keputihan berubah kental, sangat banyak, berbau menyengat, atau memicu rasa gatal dan panas di area vagina.`
+      },
+      {
+        kind: `danger`,
+        badge: `Ciri Infeksi #4`,
+        title: `Perdarahan banyak di luar haid atau usai berhubungan`,
+        detail: `Bukan sekadar bercak tipis, melainkan darah keluar banyak di luar siklus atau keluar darah setiap selesai berhubungan seksual.`
+      },
+      {
+        kind: `danger`,
+        badge: `Ciri Infeksi #5`,
+        title: `Nyeri, panas, atau anyang-anyangan saat buang air kecil`,
+        detail: `Menandakan infeksi dapat menjalar ke saluran kencing—terkadang urine tampak keruh atau bercampur darah.`
+      },
+      {
+        kind: `danger`,
+        badge: `Ciri Infeksi #6`,
+        title: `Badan sangat lemas, keringat dingin, hingga menggigil`,
+        detail: `Tanda infeksi sudah memengaruhi seluruh tubuh. Segera ke IGD atau dokter karena berisiko menimbulkan komplikasi serius.`
+      },
+      {
+        kind: `danger`,
+        badge: `Ciri Infeksi #7`,
+        title: `Nyeri tajam setiap berhubungan seksual`,
+        detail: `Rasa sakit menusuk yang baru muncul dan makin berat saat berhubungan intim, apalagi bila disertai demam atau keputihan abnormal.`
+      }
+    ];
+
+    const CHECKER_CONDITIONS = [
+      { id: `breastfeeding`, label: `Sedang menyusui & sudah >4 minggu pascapersalinan (atau ≤48 jam setelah lahir)` },
+      { id: `postpartum_gap`, label: `Baru melahirkan >48 jam hingga <4 minggu yang lalu` },
+      { id: `nullipara`, label: `Belum pernah melahirkan atau berusia remaja` },
+      { id: `heavy_period`, label: `Mengalami haid sangat deras, nyeri haid berat, endometriosis, atau anemia` },
+      { id: `pregnant`, label: `Sedang hamil atau telat haid dan belum dipastikan bebas kehamilan` },
+      { id: `active_inf`, label: `Sedang mengalami infeksi panggul aktif, keputihan bernanah, atau penyakit menular seksual aktif` },
+      { id: `breast_ca`, label: `Sedang mengidap atau memiliki riwayat kanker payudara` },
+      { id: `copper_allergy`, label: `Memiliki alergi tembaga atau Penyakit Wilson (penumpukan tembaga)` },
+      { id: `unexplained_bleed`, label: `Mengalami perdarahan vagina abnormal yang belum diketahui penyebabnya` },
+      { id: `high_sti`, label: `Memiliki risiko tinggi infeksi menular seksual (IMS) dan tidak memakai kondom` }
+    ];
+
+    const QUIZZES = {
+      1: [
+        {
+          id: `q1_1`,
+          question: `1. Bagaimana cara kerja utama IUD berlapis tembaga dalam mencegah kehamilan menurut WHO?`,
+          options: [
+            `Menghentikan keluarnya sel telur (ovulasi) dari indung telur setiap bulan`,
+            `Melepaskan ion tembaga yang melumpuhkan pergerakan sperma sehingga pembuahan tidak terjadi`,
+            `Menggugurkan hasil pembuahan yang sudah menempel di dinding rahim`
+          ],
+          correct: 1,
+          explanation: `Tepat! IUD tembaga bekerja tanpa hormon dengan melepaskan ion tembaga yang melumpuhkan sperma sehingga sel telur tidak pernah dibuahi (bukan menggugurkan janin).`
+        },
+        {
+          id: `q1_2`,
+          question: `2. Apa fungsi dua utas benang halus yang dibiarkan menjulur sedikit di leher rahim setelah IUD terpasang?`,
+          options: [
+            `Agar dokter/bidan dan pengguna dapat memeriksa posisi IUD serta memudahkan pelepasan alat nanti`,
+            `Untuk mengalirkan hormon langsung ke luar tubuh saat menstruasi`,
+            `Untuk menahan alat agar tetap menempel di dinding vagina`
+          ],
+          correct: 0,
+          explanation: `Benar! Benang halus lembut tersebut berfungsi sebagai penanda bahwa posisi IUD masih berada di tempatnya dan menjadi pegangan bagi tenaga kesehatan saat alat ingin dilepas.`
+        },
+        {
+          id: `q1_3`,
+          question: `3. Bagaimana kondisi kesuburan wanita jika IUD dilepas sebelum masa pakainya berakhir?`,
+          options: [
+            `Harus menunggu minimal 2 tahun agar rahim pulih sebelum bisa hamil`,
+            `Kesuburan menurun permanen apabila dipakai lebih dari 3 tahun`,
+            `Perlindungan langsung berhenti dan kesuburan cepat kembali seperti semula`
+          ],
+          correct: 2,
+          explanation: `Betul sekali. KB spiral bersifat reversibel—begitu dilepas oleh dokter atau bidan, kesuburan kembali dengan cepat tanpa efek permanen.`
+        }
+      ],
+      2: [
+        {
+          id: `q2_1`,
+          question: `1. Ibu Sari sering mengalami haid sangat deras hingga mengalami anemia kekurangan zat besi. Jenis IUD manakah yang lebih disarankan dokter untuknya?`,
+          options: [
+            `IUD Tembaga, karena dapat menghentikan perdarahan haid dengan cepat`,
+            `IUD Hormonal (AKDR-LNG), karena terbukti memangkas volume darah haid 74%–97%`,
+            `Keduanya memberikan efek membuat darah haid semakin deras`
+          ],
+          correct: 1,
+          explanation: `Tepat! IUD hormonal menipiskan dinding rahim sehingga mengurangi darah haid secara signifikan dan membantu memulihkan kadar hemoglobin. Sebaliknya, IUD tembaga cenderung membuat haid lebih deras di awal.`
+        },
+        {
+          id: `q2_2`,
+          question: `2. Jenis KB spiral manakah yang dapat dipasang sebagai kontrasepsi darurat dalam waktu 5 hari setelah hubungan seksual tanpa pengaman?`,
+          options: [
+            `IUD Tembaga`,
+            `IUD Hormonal dosis rendah saja`,
+            `KB spiral tidak pernah bisa dipakai sebagai kontrasepsi darurat`
+          ],
+          correct: 0,
+          explanation: `Benar! IUD tembaga merupakan metode kontrasepsi darurat paling efektif (mencegah hingga 99% kehamilan) bila dipasang dalam 5 hari (120 jam) pascahubungan tanpa pengaman.`
+        },
+        {
+          id: `q2_3`,
+          question: `3. Mengapa tingkat kelanjutan pemakaian IUD setelah 1 tahun (~84%–87,5%) jauh lebih tinggi dibanding pil atau suntik KB (~55%)?`,
+          options: [
+            `Karena IUD wajib diminum bersama vitamin harian setiap pagi`,
+            `Karena IUD tidak bergantung pada kedisiplinan pengguna mengingat jadwal obat atau suntik ulang`,
+            `Karena IUD tidak memiliki efek samping apa pun di bulan-bulan pertama`
+          ],
+          correct: 1,
+          explanation: `Betul! Sekali dipasang, IUD melindungi selama 3–10 tahun tanpa risiko lupa minum pil atau telat suntik.`
+        }
+      ],
+      3: [
+        {
+          id: `q3_1`,
+          question: `1. Berapa lama rata-rata proses pemasangan KB spiral di klinik atau puskesmas berlangsung?`,
+          options: [
+            `Sekitar 5–15 menit tanpa perlu operasi`,
+            `Sekitar 2 jam dengan pembiusan total di ruang bedah`,
+            `Harus rawat inap selama 3 hari`
+          ],
+          correct: 0,
+          explanation: `Tepat! Pemasangan IUD adalah prosedur rawat jalan yang cepat—sekitar 5–15 menit saja oleh dokter atau bidan terlatih.`
+        },
+        {
+          id: `q3_2`,
+          question: `2. Manakah pernyataan yang merupakan FAKTA medis mengenai IUD dan berat badan?`,
+          options: [
+            `Semua jenis IUD pasti menaikkan berat badan lebih dari 10 kg dalam setahun`,
+            `IUD tembaga bebas hormon sehingga tidak menaikkan berat badan, dan pada IUD hormonal kurang dari 5% pengguna yang melaporkannya`,
+            `IUD hanya boleh dipakai oleh wanita yang sudah memiliki berat badan ideal`
+          ],
+          correct: 1,
+          explanation: `Benar! Penelitian menunjukkan IUD tembaga tidak memengaruhi berat badan, dan kenaikan berat badan pada usia reproduksi lebih sering terkait gaya hidup serta pertambahan usia.`
+        },
+        {
+          id: `q3_3`,
+          question: `3. Apakah IUD melindungi penggunanya dari penularan penyakit menular seksual (IMS)?`,
+          options: [
+            `Ya, ion tembaga membunuh semua virus dan bakteri menular seksual`,
+            `Ya, khusus IUD hormonal karena mengentalkan lendir serviks`,
+            `Tidak, IUD hanya mencegah kehamilan sehingga tetap perlu kondom jika berisiko IMS`
+          ],
+          correct: 2,
+          explanation: `Tepat sekali. Baik IUD tembaga maupun hormonal tidak melindungi dari IMS; kondom tetap diperlukan untuk perlindungan ganda.`
+        }
+      ],
+      4: [
+        {
+          id: `q4_1`,
+          question: `1. Manakah keluhan setelah pasang IUD yang merupakan TANDA BAHAYA infeksi dan harus segera diperiksakan ke dokter?`,
+          options: [
+            `Bercak flek tipis di bulan kedua setelah pasang IUD hormonal`,
+            `Demam lebih dari 38°C disertai nyeri perut bawah menusuk dan keputihan berbau busuk`,
+            `Kram perut ringan selama 2 hari tepat setelah pemasangan`
+          ],
+          correct: 1,
+          explanation: `Benar! Demam >38°C, nyeri perut bawah berat yang terus memburuk, dan keputihan berbau busuk/kuning kehijauan adalah ciri infeksi serius yang memerlukan pemeriksaan dokter.`
+        },
+        {
+          id: `q4_2`,
+          question: `2. Kapan risiko terjadinya Penyakit Radang Panggul (PRP) akibat pemasangan IUD paling perlu diwaspadai?`,
+          options: [
+            `Hanya sementara dalam 20 hari pertama setelah pemasangan akibat kontaminasi bakteri saat insersi`,
+            `Selalu meningkat terus-menerus selama 10 tahun pemakaian`,
+            `Hanya muncul setelah IUD dilepas`
+          ],
+          correct: 0,
+          explanation: `Tepat! Data klinis membuktikan kenaikan risiko PRP hanya berlangsung sementara pada 20 hari pertama pascapemasangan; setelah itu risikonya kembali setara dengan wanita yang tidak memakai IUD.`
+        },
+        {
+          id: `q4_3`,
+          question: `3. Apa yang harus dilakukan jika seorang pengguna KB spiral tiba-tiba terlambat haid dan mengalami nyeri perut bawah yang tajam?`,
+          options: [
+            `Menunggu 2 bulan lagi karena pasti hanya adaptasi normal`,
+            `Melepas sendiri benang IUD di rumah dengan tangan`,
+            `Segera periksa ke dokter dan lakukan USG untuk menyingkirkan kemungkinan kehamilan atau kehamilan ektopik`
+          ],
+          correct: 2,
+          explanation: `Betul! Meskipun angka kegagalan sangat kecil, jika kehamilan sampai terjadi saat IUD terpasang, proporsi peluang kehamilan di luar kandungan lebih tinggi—segera periksa ke dokter dan jangan pernah melepas IUD sendiri.`
+        }
+      ],
+      5: [
+        {
+          id: `q5_1`,
+          question: `1. Ibu Rina sedang menyusui bayinya yang berusia 2 bulan (8 minggu). Apakah ia aman menggunakan KB spiral?`,
+          options: [
+            `Tidak aman karena semua IUD menghentikan produksi ASI`,
+            `Aman, karena kedua jenis IUD tidak mengandung estrogen sehingga tidak mengganggu volume maupun kualitas ASI`,
+            `Hanya boleh dipakai setelah anak berhenti menyusui total`
+          ],
+          correct: 1,
+          explanation: `Tepat! Kedua jenis IUD aman bagi ibu menyusui dan sudah bisa dipasang setelah ≥4 minggu pascapersalinan (atau segera ≤48 jam saat melahirkan). Tenaga kesehatan hanya akan memasang dengan ekstra hati-hati karena dinding rahim masih lunak saat menyusui.`
+        },
+        {
+          id: `q5_2`,
+          question: `2. Mengapa pemasangan KB spiral TIDAK dianjurkan pada rentang waktu >48 jam hingga <4 minggu setelah melahirkan?`,
+          options: [
+            `Karena pada rentang tersebut risiko alat keluar (ekspulsi) dan komplikasi jauh lebih tinggi`,
+            `Karena hormon ASI hanya keluar pada minggu kedua`,
+            `Karena pasien tidak boleh keluar rumah selama 4 minggu`
+          ],
+          correct: 0,
+          explanation: `Benar! Sesuai pedoman WHO/CDC dan Kemenkes RI, rentang >48 jam hingga <4 minggu pascapersalinan masuk Kategori 3—sebaiknya ditunda hingga minimal 4 minggu setelah melahirkan.`
+        },
+        {
+          id: `q5_3`,
+          question: `3. Bagi seorang penyintas kanker payudara yang membutuhkan KB jangka panjang bebas hormon, pilihan manakah yang sesuai?`,
+          options: [
+            `IUD Hormonal (Mirena), karena mengandung hormon levonorgestrel`,
+            `IUD Tembaga (Cu-IUD), karena sama sekali bebas hormon`,
+            `Keduanya dilarang mutlak untuk penyintas kanker payudara`
+          ],
+          correct: 1,
+          explanation: `Betul sekali! Pedoman medis menganjurkan penyintas kanker payudara menghindari IUD hormonal, tetapi IUD tembaga tetap aman digunakan karena tidak mengandung hormon.`
+        }
+      ]
+    };
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    let appState = {
+      answers: {}, // key: questionId -> selectedOptionIndex
+      revealedMyths: [],
+      triageFilter: `all`,
+      chartMode: `continuation`,
+      anatomyBeat: 0,
+      timelineStep: 0,
+      checkerSelections: []
+    };
+
+    let chartInstance = null;
+
+    function getCssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Silently ignore persistence errors in offline preview
+        }
+      }
+    }
+
+    // =========================================================================
+    // SESI 1: ANATOMY INTERACTIVE BEAT HANDLER
+    // =========================================================================
+    function renderAnatomyBeat(index) {
+      const beat = ANATOMY_BEATS[index] || ANATOMY_BEATS[0];
+      const chip = document.getElementById(`anatomyChip`);
+      const label = document.getElementById(`anatomyStageLabel`);
+      const caption = document.getElementById(`anatomyCaption`);
+      if (chip) chip.textContent = beat.chip;
+      if (label) label.textContent = beat.label;
+      if (caption) caption.textContent = beat.caption;
+
+      const lCopper = document.getElementById(`layerCopper`);
+      const lHormone = document.getElementById(`layerHormone`);
+      const lMucus = document.getElementById(`layerMucus`);
+      const lIud = document.getElementById(`layerIudBody`);
+      const lFert = document.getElementById(`layerFertility`);
+      const sleeve = document.getElementById(`iudSleeve`);
+      const endo = document.getElementById(`svgEndometrium`);
+
+      if (lCopper) lCopper.setAttribute(`opacity`, index === 1 ? `1` : `0`);
+      if (lHormone) lHormone.setAttribute(`opacity`, index === 2 ? `1` : `0`);
+      if (lMucus) lMucus.setAttribute(`opacity`, index === 2 ? `1` : `0`);
+      if (lIud) lIud.setAttribute(`opacity`, index === 3 ? `0.15` : `1`);
+      if (lFert) lFert.setAttribute(`opacity`, index === 3 ? `1` : `0`);
+
+      if (sleeve) {
+        sleeve.setAttribute(`fill`, index === 1 ? `var(--copper-accent)` : `var(--primary)`);
+      }
+      if (endo) {
+        if (index === 2) {
+          endo.setAttribute(`fill`, `var(--surface-container-low)`);
+          endo.setAttribute(`stroke-width`, `1`);
+        } else {
+          endo.setAttribute(`fill`, `var(--primary-container)`);
+          endo.setAttribute(`stroke-width`, `1.5`);
+        }
+      }
+
+      document.querySelectorAll(`.beat-btn`).forEach((btn, i) => {
+        btn.classList.toggle(`is-active`, i === index);
+      });
+      document.querySelectorAll(`#anatomySteps .step`).forEach((step, i) => {
+        step.classList.toggle(`is-active`, i === index);
+      });
+    }
+
+    function activateAnatomyBeat(index) {
+      appState.anatomyBeat = index;
+      renderAnatomyBeat(index);
+      persistState();
+    }
+
+    // =========================================================================
+    // SESI 2: COMPARISON & CHART.JS
+    // =========================================================================
+    function highlightCompare(mode) {
+      const btnAll = document.getElementById(`cmpBtnAll`);
+      const btnCop = document.getElementById(`cmpBtnCopper`);
+      const btnHor = document.getElementById(`cmpBtnHormone`);
+      const cardCop = document.getElementById(`cardCopper`);
+      const cardHor = document.getElementById(`cardHormone`);
+
+      if (btnAll) btnAll.classList.toggle(`is-active`, mode === `all`);
+      if (btnCop) btnCop.classList.toggle(`is-active`, mode === `copper`);
+      if (btnHor) btnHor.classList.toggle(`is-active`, mode === `hormone`);
+
+      if (cardCop) {
+        cardCop.classList.toggle(`is-highlighted`, mode === `copper`);
+        cardCop.style.opacity = mode === `hormone` ? `0.55` : `1`;
+      }
+      if (cardHor) {
+        cardHor.classList.toggle(`is-highlighted`, mode === `hormone`);
+        cardHor.style.opacity = mode === `copper` ? `0.55` : `1`;
+      }
+    }
+
+    function renderChart() {
+      const canvas = document.getElementById(`iudComparisonChart`);
+      if (!canvas || typeof window.Chart === `undefined`) return;
+
+      const cTeal = getCssVar(`--data-1`);
+      const cGreen = getCssVar(`--data-2`);
+      const cAmber = getCssVar(`--data-3`);
+      const cGray = getCssVar(`--data-context`);
+      const cText = getCssVar(`--on-surface`);
+      const cMuted = getCssVar(`--on-surface-variant`);
+      const cGrid = getCssVar(`--outline-variant`);
+
+      const mode = appState.chartMode || `continuation`;
+      const heading = document.getElementById(`chartHeading`);
+      const subhead = document.getElementById(`chartSubhead`);
+      const btn1 = document.getElementById(`chartModeBtn1`);
+      const btn2 = document.getElementById(`chartModeBtn2`);
+
+      if (btn1 && btn2) {
+        btn1.className = mode === `continuation` ? `btn btn-primary` : `btn btn-secondary`;
+        btn2.className = mode === `bleeding` ? `btn btn-primary` : `btn btn-secondary`;
+      }
+
+      let config;
+      if (mode === `continuation`) {
+        if (heading) heading.textContent = `Tingkat Kelanjutan Pemakaian Setelah 1 Tahun (Studi Contraceptive CHOICE)`;
+        if (subhead) subhead.textContent = `Persentase wanita yang masih terus memakai metode KB pilihannya setelah 12 bulan.`;
+        config = {
+          type: `bar`,
+          data: {
+            labels: [`IUD Hormonal (52 mg)`, `IUD Tembaga`, `Metode Jangka Pendek (Pil / Suntik / Koyo)`],
+            datasets: [{
+              label: `Melanjutkan Pemakaian (%)`,
+              data: [87.5, 84.0, 55.0],
+              backgroundColor: [cTeal, cGreen, cGray],
+              borderRadius: 4,
+              barPercentage: 0.55
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => `${ctx.parsed.y}% melanjutkan setelah 12 bulan`
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 100,
+                ticks: { color: cMuted, callback: (v) => `${v}%` },
+                grid: { color: cGrid }
+              },
+              x: {
+                ticks: { color: cText, font: { weight: `600` } },
+                grid: { display: false }
+              }
+            }
+          }
+        };
+      } else {
+        if (heading) heading.textContent = `Perubahan Rata-Rata Volume Darah Menstruasi`;
+        if (subhead) subhead.textContent = `IUD tembaga cenderung menambah volume darah haid (+42%), sedangkan IUD hormonal menguranginya hingga 85%–90%.`;
+        config = {
+          type: `bar`,
+          data: {
+            labels: [`IUD Tembaga (bulan awal)`, `IUD Hormonal 52 mg (setelah adaptasi)`],
+            datasets: [{
+              label: `Perubahan Volume Darah (%)`,
+              data: [42, -90],
+              backgroundColor: [cAmber, cTeal],
+              borderRadius: 4,
+              barPercentage: 0.48
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => ctx.parsed.y > 0
+                    ? `Bertambah rata-rata +${ctx.parsed.y}%`
+                    : `Berkurang sekitar ${Math.abs(ctx.parsed.y)}% (rentang 74%–97%)`
+                }
+              }
+            },
+            scales: {
+              y: {
+                min: -100,
+                max: 60,
+                ticks: { color: cMuted, callback: (v) => `${v > 0 ? `+` : ``}${v}%` },
+                grid: { color: cGrid }
+              },
+              x: {
+                ticks: { color: cText, font: { weight: `600` } },
+                grid: { display: false }
+              }
+            }
+          }
+        };
+      }
+
+      if (chartInstance) {
+        chartInstance.destroy();
+      }
+      chartInstance = new window.Chart(canvas, config);
+    }
+
+    function switchChartMode(mode) {
+      appState.chartMode = mode;
+      renderChart();
+      persistState();
+    }
+
+    // =========================================================================
+    // SESI 3: TIMELINE & MYTHS
+    // =========================================================================
+    function renderTimelineStep(index) {
+      const step = TIMELINE_STEPS[index] || TIMELINE_STEPS[0];
+      const box = document.getElementById(`timelineDetailBox`);
+      if (box) {
+        box.innerHTML = `
+          <h4 class="subhead">${step.title}</h4>
+          <p style="margin:0; color:var(--on-surface);">${step.body}</p>
+        `;
+      }
+      document.querySelectorAll(`.timeline-step-btn`).forEach((btn, i) => {
+        btn.classList.toggle(`is-active`, i === index);
+      });
+    }
+
+    function selectTimelineStep(index) {
+      appState.timelineStep = index;
+      renderTimelineStep(index);
+      persistState();
+    }
+
+    function renderMyths() {
+      const grid = document.getElementById(`mythGrid`);
+      if (!grid) return;
+      grid.innerHTML = ``;
+      MYTHS_DATA.forEach((item) => {
+        const isOpen = appState.revealedMyths.includes(item.id);
+        const card = document.createElement(`article`);
+        card.className = `myth-card${isOpen ? ` is-revealed` : ``}`;
+        card.innerHTML = `
+          <div style="display:grid; gap:var(--space-sm);">
+            <span class="chip" data-status="${isOpen ? `ok` : `info`}">${isOpen ? `Fakta Medis: ${item.verdict}` : `Klaim Populer`}</span>
+            <p style="margin:0; font-family:var(--font-headline); font-weight:700; font-size:1.05rem;">${item.claim}</p>
+          </div>
+          <div class="myth-answer">
+            <strong style="color:var(--secondary);">Penjelasan Medis:</strong>
+            <span>${item.explanation}</span>
+          </div>
+          <button type="button" class="btn ${isOpen ? `btn-ghost` : `btn-secondary`}" style="margin-top:var(--space-sm);" onclick="toggleMyth('${item.id}')">
+            ${isOpen ? `Tutup Penjelasan` : `Cek Mitos atau Fakta`}
+          </button>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function toggleMyth(id) {
+      const idx = appState.revealedMyths.indexOf(id);
+      if (idx === -1) {
+        appState.revealedMyths.push(id);
+      } else {
+        appState.revealedMyths.splice(idx, 1);
+      }
+      renderMyths();
+      persistState();
+    }
+
+    // =========================================================================
+    // SESI 4: SYMPTOM TRIAGE
+    // =========================================================================
+    function renderTriage() {
+      const grid = document.getElementById(`triageGrid`);
+      if (!grid) return;
+      const filter = appState.triageFilter || `all`;
+      grid.innerHTML = ``;
+
+      TRIAGE_ITEMS.forEach((item) => {
+        const hidden = filter !== `all` && item.kind !== filter;
+        const card = document.createElement(`article`);
+        card.className = `symptom-card${hidden ? ` is-hidden` : ``}`;
+        card.setAttribute(`data-kind`, item.kind);
+        card.innerHTML = `
+          <span class="chip" data-status="${item.kind === `danger` ? `alert` : `ok`}">${item.badge}</span>
+          <h4 class="subhead" style="font-size:1.05rem; margin-top:var(--space-xs);">${item.title}</h4>
+          <p style="margin:0; font-size:0.94rem; color:var(--on-surface-variant);">${item.detail}</p>
+        `;
+        grid.appendChild(card);
+      });
+
+      const bAll = document.getElementById(`triageBtnAll`);
+      const bNorm = document.getElementById(`triageBtnNormal`);
+      const bDang = document.getElementById(`triageBtnDanger`);
+      if (bAll) bAll.classList.toggle(`is-active`, filter === `all`);
+      if (bNorm) bNorm.classList.toggle(`is-active`, filter === `normal`);
+      if (bDang) bDang.classList.toggle(`is-active`, filter === `danger`);
+    }
+
+    function filterTriage(mode) {
+      appState.triageFilter = mode;
+      renderTriage();
+      persistState();
+    }
+
+    // =========================================================================
+    // SESI 5: ELIGIBILITY CHECKER
+    // =========================================================================
+    function renderCheckerOptions() {
+      const list = document.getElementById(`checkerList`);
+      if (!list) return;
+      list.innerHTML = ``;
+
+      CHECKER_CONDITIONS.forEach((cond) => {
+        const checked = appState.checkerSelections.includes(cond.id);
+        const label = document.createElement(`label`);
+        label.className = `check-item${checked ? ` is-checked` : ``}`;
+        label.setAttribute(`for`, `chk-${cond.id}`);
+        label.innerHTML = `
+          <input type="checkbox" id="chk-${cond.id}" ${checked ? `checked` : ``} onchange="toggleCheckerOption('${cond.id}')">
+          <span style="font-size:0.95rem; line-height:1.45;">${cond.label}</span>
+        `;
+        list.appendChild(label);
+      });
+      evaluateCheckerResult();
+    }
+
+    function toggleCheckerOption(id) {
+      const idx = appState.checkerSelections.indexOf(id);
+      if (idx === -1) {
+        appState.checkerSelections.push(id);
+      } else {
+        appState.checkerSelections.splice(idx, 1);
+      }
+      renderCheckerOptions();
+      persistState();
+    }
+
+    function clearCheckerSelection() {
+      appState.checkerSelections = [];
+      renderCheckerOptions();
+      persistState();
+    }
+
+    function evaluateCheckerResult() {
+      const s = appState.checkerSelections;
+      const card = document.getElementById(`checkerStatusCard`);
+      const headline = document.getElementById(`checkerHeadline`);
+      const body = document.getElementById(`checkerBody`);
+      const chips = document.getElementById(`checkerChips`);
+      if (!card || !headline || !body || !chips) return;
+
+      const hasForbidden = s.includes(`pregnant`) || s.includes(`active_inf`) || s.includes(`unexplained_bleed`);
+      const hasDelay = s.includes(`postpartum_gap`);
+      const hasBreastCa = s.includes(`breast_ca`);
+      const hasCopperAllergy = s.includes(`copper_allergy`);
+      const hasHeavyPeriod = s.includes(`heavy_period`);
+      const hasHighSti = s.includes(`high_sti`);
+
+      let status = `ok`;
+      let titleText = `Kandidat Aman untuk KB Spiral`;
+      let bodyText = `Jika tidak ada kondisi larangan medis, umumnya Anda aman memilih IUD tembaga maupun hormonal. Konsultasikan riwayat lengkap ke dokter atau bidan sebelum pemasangan.`;
+      const chipList = [];
+
+      if (hasForbidden) {
+        status = `alert`;
+        titleText = `Jangan Dipasang Sekarang — Periksa & Tangani Dahulu`;
+        bodyText = `Kehamilan, infeksi panggul/IMS aktif, dan perdarahan vagina yang belum terdiagnosis termasuk kontraindikasi pemasangan IUD (Kategori 4). Pastikan kehamilan disingkirkan dan infeksi diobati hingga tuntas sebelum mempertimbangkan IUD.`;
+        chipList.push({ status: `alert`, text: `Tunda & Periksa Dokter` });
+      } else if (hasDelay) {
+        status = `warning`;
+        titleText = `Tunda Pemasangan Hingga Minimal 4 Minggu Nifas`;
+        bodyText = `Rentang >48 jam hingga <4 minggu pascamelahirkan tergolong Kategori 3 karena rahim masih dalam proses mengecil sehingga risiko alat keluar (ekspulsi) jauh lebih tinggi. Jadwalkan pemasangan setelah genap 4 minggu pascapersalinan.`;
+        chipList.push({ status: `warning`, text: `Tunggu ≥4 Minggu Nifas` });
+      } else if (hasBreastCa && hasHeavyPeriod) {
+        status = `warning`;
+        titleText = `Perlu Evaluasi Dokter Spesialis Kandungan`;
+        bodyText = `Riwayat kanker payudara melarang pemakaian IUD hormonal, sedangkan haid berat membuat IUD tembaga kurang nyaman. Dokter akan membantu mencari opsi non-hormonal atau terapi lain yang paling aman.`;
+        chipList.push({ status: `warning`, text: `Konsultasi Khusus Sp.OG` });
+      } else if (hasBreastCa) {
+        status = `ok`;
+        titleText = `IUD Tembaga Lebih Sesuai (Hindari IUD Hormonal)`;
+        bodyText = `Penyintas atau pasien kanker payudara dianjurkan menghindari IUD hormonal, namun IUD tembaga tetap aman digunakan karena sama sekali bebas hormon.`;
+        chipList.push({ status: `ok`, text: `Cocok: IUD Tembaga` });
+        chipList.push({ status: `alert`, text: `Hindari: IUD Hormonal` });
+      } else if (hasCopperAllergy && hasHeavyPeriod) {
+        status = `ok`;
+        titleText = `IUD Hormonal Pilihan yang Tepat`;
+        bodyText = `Karena alergi tembaga/Penyakit Wilson melarang IUD tembaga dan Anda mengalami haid berat/nyeri, IUD hormonal (52 mg) sangat dianjurkan sekaligus memberi manfaat terapi.`;
+        chipList.push({ status: `ok`, text: `Cocok: IUD Hormonal` });
+        chipList.push({ status: `alert`, text: `Hindari: IUD Tembaga` });
+      } else if (hasCopperAllergy) {
+        status = `ok`;
+        titleText = `Pilih IUD Hormonal (Hindari IUD Tembaga)`;
+        bodyText = `Alergi tembaga dan Penyakit Wilson merupakan kontraindikasi untuk IUD tembaga. Gunakan IUD hormonal yang bebas tembaga.`;
+        chipList.push({ status: `ok`, text: `Cocok: IUD Hormonal` });
+        chipList.push({ status: `alert`, text: `Hindari: IUD Tembaga` });
+      } else if (hasHeavyPeriod) {
+        status = `ok`;
+        titleText = `IUD Hormonal Sangat Dianjurkan`;
+        bodyText = `IUD tembaga berisiko memperderas darah haid dan memperparah anemia. Sebaliknya, IUD hormonal (52 mg) bekerja menurunkan perdarahan hingga 74%–97% dan meredakan nyeri haid.`;
+        chipList.push({ status: `ok`, text: `Sangat Cocok: IUD Hormonal` });
+      } else if (s.length > 0) {
+        const notes = [];
+        if (s.includes(`breastfeeding`)) notes.push(`Ibu menyusui aman memakai kedua jenis IUD tanpa mengganggu ASI (pemasangan tetap hati-hati karena dinding rahim lebih lunak saat laktasi).`);
+        if (s.includes(`nullipara`)) notes.push(`Belum pernah melahirkan atau usia remaja tetap aman menggunakan IUD (US MEC Kategori 2).`);
+        if (hasHighSti) notes.push(`Bila berisiko tinggi IMS, pemeriksaan skrining infeksi dan pemakaian kondom tetap wajib mendampingi IUD.`);
+        bodyText = notes.join(` `);
+        chipList.push({ status: `ok`, text: `Aman dengan Konseling Dokter` });
+        if (hasHighSti) chipList.push({ status: `warning`, text: `Wajib Tambah Kondom` });
+      } else {
+        chipList.push({ status: `ok`, text: `IUD Tembaga: Cocok` });
+        chipList.push({ status: `ok`, text: `IUD Hormonal: Cocok` });
+      }
+
+      card.setAttribute(`data-status`, status);
+      headline.textContent = titleText;
+      body.textContent = bodyText;
+      chips.innerHTML = chipList.map((c) => `<span class="chip" data-status="${c.status}">${c.text}</span>`).join(``);
+    }
+
+    // =========================================================================
+    // QUIZZES (3 INTERACTIVE QUESTIONS PER SESSION)
+    // =========================================================================
+    function renderAllQuizzes() {
+      [1, 2, 3, 4, 5].forEach((sessionNum) => {
+        const container = document.getElementById(`quiz-list-${sessionNum}`);
+        if (!container) return;
+        const questions = QUIZZES[sessionNum] || [];
+        container.innerHTML = ``;
+
+        questions.forEach((q) => {
+          const picked = appState.answers[q.id];
+          const answered = typeof picked === `number`;
+          const isCorrect = answered && picked === q.correct;
+
+          const card = document.createElement(`article`);
+          card.className = `quiz-card`;
+          if (answered) {
+            card.setAttribute(`data-state`, isCorrect ? `correct` : `wrong`);
+          }
+
+          const optionsHtml = q.options.map((opt, optIdx) => {
+            let cls = `quiz-option`;
+            if (answered) {
+              if (optIdx === picked && isCorrect) cls += ` is-selected-correct`;
+              else if (optIdx === picked && !isCorrect) cls += ` is-selected-wrong`;
+              else if (optIdx === q.correct) cls += ` is-reveal-correct`;
+            }
+            const letter = String.fromCharCode(65 + optIdx);
+            return `
+              <button type="button" class="${cls}" onclick="answerQuestion(${sessionNum}, '${q.id}', ${optIdx})">
+                <strong style="font-family:var(--font-label); color:var(--primary);">${letter}.</strong>
+                <span>${opt}</span>
+              </button>
+            `;
+          }).join(``);
+
+          const feedbackClass = answered
+            ? `quiz-feedback is-visible ${isCorrect ? `is-correct` : `is-wrong`}`
+            : `quiz-feedback`;
+
+          const feedbackPrefix = isCorrect ? `Jawaban Benar!` : `Kurang Tepat —`;
+
+          card.innerHTML = `
+            <p class="quiz-question">${q.question}</p>
+            <div class="quiz-options">${optionsHtml}</div>
+            <div class="${feedbackClass}">
+              <strong>${feedbackPrefix}</strong> ${q.explanation}
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      });
+
+      updateProgressUI();
+    }
+
+    function answerQuestion(sessionNum, qId, optIndex) {
+      appState.answers[qId] = optIndex;
+      renderAllQuizzes();
+      persistState();
+    }
+
+    function updateProgressUI() {
+      let totalQuestions = 0;
+      let totalAnswered = 0;
+      let totalCorrect = 0;
+      const breakdownEl = document.getElementById(`sessionScoreBreakdown`);
+      let breakdownHtml = ``;
+
+      [1, 2, 3, 4, 5].forEach((sessionNum) => {
+        const qs = QUIZZES[sessionNum] || [];
+        let sAnswered = 0;
+        let sCorrect = 0;
+        qs.forEach((q) => {
+          totalQuestions += 1;
+          const picked = appState.answers[q.id];
+          if (typeof picked === `number`) {
+            totalAnswered += 1;
+            sAnswered += 1;
+            if (picked === q.correct) {
+              totalCorrect += 1;
+              sCorrect += 1;
+            }
+          }
+        });
+
+        const scoreChip = document.getElementById(`quiz-score-sesi-${sessionNum}`);
+        if (scoreChip) {
+          scoreChip.textContent = `${sAnswered} / ${qs.length} Terjawab · Benar ${sCorrect}`;
+          scoreChip.setAttribute(`data-status`, sAnswered === qs.length ? `ok` : `info`);
+        }
+
+        const navPill = document.getElementById(`nav-sesi-${sessionNum}`);
+        if (navPill) {
+          navPill.classList.toggle(`is-done`, sAnswered === qs.length);
+        }
+
+        const cardStatus = sAnswered === qs.length ? (sCorrect === qs.length ? `ok` : `warning`) : `info`;
+        breakdownHtml += `
+          <div class="status-card" data-status="${cardStatus}">
+            <div class="stat-label">Sesi ${sessionNum}</div>
+            <div class="key-num stat-value" style="font-size:1.5rem;">${sCorrect} / ${qs.length}</div>
+            <p class="stat-caption">${sAnswered === qs.length ? `Evaluasi selesai` : `${sAnswered} dari ${qs.length} soal dijawab`}</p>
+          </div>
+        `;
+      });
+
+      if (breakdownEl) {
+        breakdownEl.innerHTML = breakdownHtml;
+      }
+
+      const summaryText = document.getElementById(`progressSummaryText`);
+      if (summaryText) {
+        summaryText.textContent = `${totalAnswered} dari ${totalQuestions} soal evaluasi terjawab (Skor benar: ${totalCorrect})`;
+      }
+
+      const badge = document.getElementById(`progressBadge`);
+      if (badge) {
+        if (totalAnswered === 0) {
+          badge.textContent = `Baru Mulai`;
+          badge.setAttribute(`data-status`, `info`);
+        } else if (totalAnswered < totalQuestions) {
+          badge.textContent = `Sedang Belajar (${Math.round((totalAnswered / totalQuestions) * 100)}%)`;
+          badge.setAttribute(`data-status`, `info`);
+        } else {
+          badge.textContent = `Selesai · Skor ${totalCorrect}/${totalQuestions}`;
+          badge.setAttribute(`data-status`, totalCorrect >= 12 ? `ok` : `warning`);
+        }
+      }
+
+      const fill = document.getElementById(`progressFill`);
+      const wrap = document.getElementById(`progressBarWrap`);
+      const pct = totalQuestions > 0 ? (totalAnswered / totalQuestions) * 100 : 0;
+      if (fill) fill.style.width = `${pct}%`;
+      if (wrap) wrap.setAttribute(`aria-valuenow`, String(totalAnswered));
+
+      const finalHead = document.getElementById(`finalSummaryHeadline`);
+      const finalSub = document.getElementById(`finalSummarySub`);
+      if (finalHead && finalSub) {
+        if (totalAnswered === totalQuestions) {
+          finalHead.textContent = `Selamat! Skor Pemahaman Anda: ${totalCorrect} dari ${totalQuestions} Benar`;
+          finalSub.textContent = totalCorrect >= 12
+            ? `Pemahaman Anda tentang cara kerja, pilihan jenis, dan tanda bahaya KB spiral sudah sangat baik.`
+            : `Anda telah menyelesaikan semua sesi. Coba tinjau kembali kartu penjelasan di atas untuk memantapkan bagian yang masih keliru.`;
+        } else {
+          finalHead.textContent = `Progres Evaluasi: ${totalAnswered} dari ${totalQuestions} Soal Terjawab`;
+          finalSub.textContent = `Jawab 3 pertanyaan evaluasi di akhir setiap sesi pembahasan untuk mengukur pemahaman Anda.`;
+        }
+      }
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik sekali lagi untuk mengulang semua`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> Ulangi Semua Evaluasi`;
+            if (window.lucide) window.lucide.createIcons();
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> Ulangi Semua Evaluasi`;
+      appState.answers = {};
+      appState.revealedMyths = [];
+      appState.checkerSelections = [];
+      renderMyths();
+      renderCheckerOptions();
+      renderAllQuizzes();
+      if (window.lucide) window.lucide.createIcons();
+      persistState();
+    }
+
+    // =========================================================================
+    // SCROLLYTELLING & REVEAL OBSERVERS
+    // =========================================================================
+    function initObservers() {
+      // One-time section header reveal
+      const reveals = document.querySelectorAll(`.reveal`);
+      if (`IntersectionObserver` in window) {
+        const revObserver = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          });
+        }, { threshold: 0.1 });
+        reveals.forEach((el) => revObserver.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add(`is-visible`));
+      }
+
+      // Scrollytelling for Sesi 1 Anatomy Diagram
+      const stepNodes = document.querySelectorAll(`#anatomySteps .step`);
+      if (window.scrollama && stepNodes.length > 0 && window.innerWidth > 860) {
+        try {
+          const scroller = window.scrollama();
+          scroller
+            .setup({ step: `#anatomySteps .step`, offset: 0.55 })
+            .onStepEnter(({ index }) => {
+              renderAnatomyBeat(index);
+            });
+          window.addEventListener(`resize`, scroller.resize);
+        } catch (e) {
+          // Fallback silently
+        }
+      } else if (`IntersectionObserver` in window && stepNodes.length > 0) {
+        const stepIo = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const idx = Number(entry.target.dataset.step || 0);
+              renderAnatomyBeat(idx);
+            }
+          });
+        }, { rootMargin: `-40% 0px -40% 0px`, threshold: 0 });
+        stepNodes.forEach((node) => stepIo.observe(node));
+      }
+    }
+
+    // =========================================================================
+    // APP INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              answers: saved.answers && typeof saved.answers === `object` ? saved.answers : {},
+              revealedMyths: Array.isArray(saved.revealedMyths) ? saved.revealedMyths : [],
+              triageFilter: typeof saved.triageFilter === `string` ? saved.triageFilter : `all`,
+              chartMode: typeof saved.chartMode === `string` ? saved.chartMode : `continuation`,
+              anatomyBeat: typeof saved.anatomyBeat === `number` ? saved.anatomyBeat : 0,
+              timelineStep: typeof saved.timelineStep === `number` ? saved.timelineStep : 0,
+              checkerSelections: Array.isArray(saved.checkerSelections) ? saved.checkerSelections : []
+            };
+          }
+        } catch (err) {
+          // Proceed with fresh default state
+        }
+      }
+
+      renderAnatomyBeat(appState.anatomyBeat);
+      renderTimelineStep(appState.timelineStep);
+      renderMyths();
+      renderTriage();
+      renderCheckerOptions();
+      renderAllQuizzes();
+      renderChart();
+      initObservers();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, () => {
+      // Wait a tick for deferred scripts (Chart.js / Scrollama / Lucide) if needed
+      if (document.readyState === `complete`) {
+        initApp();
+      } else {
+        window.addEventListener(`load`, initApp, { once: true });
+      }
+    });
+  </script>
+</body>
+</html>
